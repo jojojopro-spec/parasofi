@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset='utf-8'><meta name=viewport content='width=device-width,initial-scale=1'>
+<style>
+body{margin:0;background:#000;display:flex;justify-content:center;align-items:center;min-height:100vh;overflow-x:hidden;font-family:Georgia;color:#fff}
+#c{text-align:center;position:relative}
+img{max-width:95vw;max-height:90vh;border-radius:12px;box-shadow:0 0 30px #0008;transition:opacity .25s}
+.hint{margin-top:10px;color:#9cf}
+.nav{margin-top:15px;display:flex;justify-content:center}
+.cake-btn{width:110px;height:70px;border:none;cursor:pointer;background:linear-gradient(#f6d28b 0 55%,#ffb6c1 55% 75%,#f6d28b 75%);clip-path:polygon(0% 100%,100% 50%,0% 0%);box-shadow:0 0 12px #0008;transition:.2s}
+.cake-btn:hover{transform:scale(1.08)}
+#final{display:none;background:#08152d;padding:30px;border-radius:16px;max-width:900px;line-height:1.7;border:1px solid #3b6cff}
+</style><title>Feliz Cumple Sofía</title></head>
+<body>
+<div id=c>
+<img id=i src='img/torta.png'>
+<div class=hint>Haz clic en una porción de torta para continuar</div>
+<div class="nav"><button class="cake-btn" id="next" title="Siguiente porción"></button></div>
+</div>
+<div id=final><h2>💙 Feliz cumpleaños, Sofía 💙</h2><p>Te deseo un feliz cumpleaños Sofía, de todo corazón.</p><p>Claro que me hubiese gustado estar a tu lado, darte un abrazo y compartir este momento contigo, pero igual siento que estoy a tu lado.</p><p>Que se te cumplan todos tus deseos y nunca te falten motivos para sonreír.</p><p><b>Sabes lo mucho que te quiero. ❤️</b></p><p style='text-align:right'>Con mucho cariño,<br>Carlos</p></div>
+<audio id=a src='audio.mp3'></audio>
+<script>
+const imgs=['img/torta.png','img/nosotros.png','img/mensaje.png','img/regalo.png'];let s=0;
+const i=document.getElementById('i'),a=document.getElementById('a'),c=document.getElementById('c'),final=document.getElementById('final');
+document.getElementById('next').onclick=()=>{
+s++;
+if(s<4){
+i.style.opacity=0;
+setTimeout(()=>{
+i.src=imgs[s];
+i.style.opacity=1;
+if(s===1)a.play().catch(()=>{});
+},250);
+}else{
+c.style.display='none';
+final.style.display='block';
+}
+};
+</script></body></html>
